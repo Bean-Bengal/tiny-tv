@@ -177,52 +177,58 @@
 </script>
 <script>
 Kit.voxel({
-  title: 'Tiny TV', by: 'Bean', note: 'The tiny TV from the flat, with its aerial and the red light.',
-  palette: { b: '#6b5a4a', d: '#4a3d31', s: '#1f2a2c', h: '#2b3d40', g: '#5f8a86', r: '#d93a30', k: '#c9c2b4', a: '#b8b8bc' },
+  title: 'Tiny TV', by: 'Bean', note: 'The tiny TV from the flat, with its aerial, the red light and a stand with a little cat.',
+  palette: { b: '#6b5a4a', d: '#4a3d31', s: '#1f2a2c', h: '#2b3d40', g: '#5f8a86', r: '#d93a30', k: '#c9c2b4', a: '#b8b8bc', p: '#8a7a68', o: '#d9a05b', n: '#2a2622' },
   mm: 2, spin: true, yaw: 0.4, pitch: 0.4,
   build(m) {
+    // stand plate, 2 cubes thick, with a lip around the top edge
+    m.box(-18, 0, -12, 36, 2, 38, 'p');
+    m.box(-18, 2, -12, 36, 1, 38, 'k', true);
+    // sockets are the feet footprints; lip raised 2 so feet sit in
     // feet
-    m.box(-14, 0, -8, 6, 3, 6, 'd');
-    m.box(8, 0, -8, 6, 3, 6, 'd');
-    m.box(-14, 0, 4, 6, 3, 6, 'd');
-    m.box(8, 0, 4, 6, 3, 6, 'd');
-    m.box(-14, 3, -8, 28, 2, 18, 'd');
+    m.box(-14, 3, -8, 6, 3, 6, 'd');
+    m.box(8, 3, -8, 6, 3, 6, 'd');
+    m.box(-14, 3, 4, 6, 3, 6, 'd');
+    m.box(8, 3, 4, 6, 3, 6, 'd');
+    m.box(-14, 6, -8, 28, 2, 18, 'd');
     // casing
-    m.box(-16, 5, -10, 32, 22, 22, 'b');
-    m.box(-16, 26, -10, 32, 1, 22, 'k');
+    m.box(-16, 8, -10, 32, 22, 22, 'b');
+    m.box(-16, 29, -10, 32, 1, 22, 'k');
     // screen bezel
-    m.box(-13, 8, 11, 20, 16, 1, 'd');
-    // sunken screen
-    m.carve.box(-12, 9, 11, 18, 14, 1);
-    // checker of single cubes
-    for (let y = 9; y < 23; y++) {
+    m.box(-13, 11, 11, 20, 16, 1, 'd');
+    m.carve.box(-12, 12, 11, 18, 14, 1);
+    for (let y = 12; y < 26; y++) {
       for (let x = -12; x < 6; x++) {
         m.set(x, y, 10, (x + y) % 2 ? 'h' : 's');
       }
     }
-    // rounded corners
-    m.set(-12, 9, 10, 'd'); m.set(5, 9, 10, 'd');
-    m.set(-12, 22, 10, 'd'); m.set(5, 22, 10, 'd');
+    m.set(-12, 12, 10, 'd'); m.set(5, 12, 10, 'd');
+    m.set(-12, 25, 10, 'd'); m.set(5, 25, 10, 'd');
     // stepped glint
-    m.set(-10, 20, 10, 'g'); m.set(-9, 21, 10, 'g'); m.set(-8, 21, 10, 'g');
-    m.set(-10, 18, 10, 'g'); m.set(-9, 19, 10, 'g');
-    m.set(-11, 16, 10, 'g');
+    m.set(-10, 23, 10, 'g'); m.set(-9, 24, 10, 'g'); m.set(-8, 24, 10, 'g');
+    m.set(-10, 21, 10, 'g'); m.set(-9, 22, 10, 'g');
+    m.set(-11, 19, 10, 'g');
     // side panel with knobs and light
-    m.box(9, 8, 11, 6, 16, 1, 'd');
-    m.box(10, 19, 12, 4, 4, 1, 'k');
-    m.box(10, 13, 12, 4, 4, 1, 'k');
-    m.set(11, 10, 12, 'r'); m.set(12, 10, 12, 'r');
+    m.box(9, 11, 11, 6, 16, 1, 'd');
+    m.box(10, 22, 12, 4, 4, 1, 'k');
+    m.box(10, 16, 12, 4, 4, 1, 'k');
+    m.set(11, 13, 12, 'r'); m.set(12, 13, 12, 'r');
     // aerial base
-    m.box(-3, 27, -2, 6, 3, 6, 'd');
-    // aerial rods in a V, each 2 x 2 cubes thick
+    m.box(-3, 30, -2, 6, 3, 6, 'd');
     for (let dx = 0; dx < 2; dx++) {
       for (let z = 1; z < 3; z++) {
-        m.line(-2 + dx, 30, z, -12 + dx, 46, z, 'a');
-        m.line(1 + dx, 30, z, 11 + dx, 44, z, 'a');
+        m.line(-2 + dx, 33, z, -12 + dx, 49, z, 'a');
+        m.line(1 + dx, 33, z, 11 + dx, 47, z, 'a');
       }
     }
-    m.sphere(-11, 47, 1.5, 1.5, 'r');
-    m.sphere(12, 45, 1.5, 1.5, 'r');
+    m.sphere(-11, 50, 1.5, 1.5, 'r');
+    m.sphere(12, 48, 1.5, 1.5, 'r');
+    // little cat figure on stand front, sitting
+    m.box(-4, 3, 17, 8, 6, 6, 'o');
+    m.box(-3, 9, 18, 6, 5, 5, 'o');
+    m.set(-3, 14, 19, 'o'); m.set(2, 14, 19, 'o');
+    m.set(-2, 11, 23, 'n'); m.set(1, 11, 23, 'n');
+    m.box(4, 3, 18, 2, 2, 5, 'o');
   }
 });
 </script>
