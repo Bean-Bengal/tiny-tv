@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tiny TV</title></head>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Eoiee at the Counter</title></head>
 <body>
 <script data-bean-store>(function(){if(typeof location!=='undefined'&&location&&location.protocol==='about:'&&typeof document!=='undefined'&&document.addEventListener){document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^="#"]');if(!a||a.target==='_blank')return;e.preventDefault();try{location.hash=a.getAttribute('href')}catch(x){}},true)}if(typeof window==='undefined')return;try{window.localStorage.getItem('x');return}catch(e){}var d=Object.assign({},window.__BEAN_SAVED||{});function post(){try{parent.postMessage({type:'bean-store',data:d},'*')}catch(e){}}var ls={getItem:function(k){return Object.prototype.hasOwnProperty.call(d,k)?d[k]:null},setItem:function(k,v){d[k]=String(v);post()},removeItem:function(k){delete d[k];post()},clear:function(){d={};post()},key:function(i){return Object.keys(d)[i]||null}};Object.defineProperty(ls,'length',{get:function(){return Object.keys(d).length}});try{Object.defineProperty(window,'localStorage',{value:ls,configurable:true})}catch(e){}})();</script>
 <script data-kit-in="voxel">
@@ -177,58 +177,58 @@
 </script>
 <script>
 Kit.voxel({
-  title: 'Tiny TV', by: 'Bean', note: 'The tiny TV from the flat, with its aerial, the red light and a stand with a little cat.',
-  palette: { b: '#6b5a4a', d: '#4a3d31', s: '#1f2a2c', h: '#2b3d40', g: '#5f8a86', r: '#d93a30', k: '#c9c2b4', a: '#b8b8bc', p: '#8a7a68', o: '#d9a05b', n: '#2a2622' },
-  mm: 2, spin: true, yaw: 0.4, pitch: 0.4,
+  title: 'Eoiee at the Counter', by: 'Bean', note: 'Eoiee the axolotl at his counter with his phone, and a tiny claw machine.',
+  palette: { m: '#d4a62f', u: '#4a3226', c: '#efe3c0', p: '#e58aa8', e: '#111111', w: '#8a6a4a', W: '#6b4f36', g: '#9ad0d6', o: '#e8872b', s: '#b8b8bc', r: '#d93a30', t: '#2b3d40' },
+  mm: 2, spin: true, yaw: 0.5, pitch: 0.4,
   build(m) {
-    // stand plate, 2 cubes thick, with a lip around the top edge
-    m.box(-18, 0, -12, 36, 2, 38, 'p');
-    m.box(-18, 2, -12, 36, 1, 38, 'k', true);
-    // sockets are the feet footprints; lip raised 2 so feet sit in
-    // feet
-    m.box(-14, 3, -8, 6, 3, 6, 'd');
-    m.box(8, 3, -8, 6, 3, 6, 'd');
-    m.box(-14, 3, 4, 6, 3, 6, 'd');
-    m.box(8, 3, 4, 6, 3, 6, 'd');
-    m.box(-14, 6, -8, 28, 2, 18, 'd');
-    // casing
-    m.box(-16, 8, -10, 32, 22, 22, 'b');
-    m.box(-16, 29, -10, 32, 1, 22, 'k');
-    // screen bezel
-    m.box(-13, 11, 11, 20, 16, 1, 'd');
-    m.carve.box(-12, 12, 11, 18, 14, 1);
-    for (let y = 12; y < 26; y++) {
-      for (let x = -12; x < 6; x++) {
-        m.set(x, y, 10, (x + y) % 2 ? 'h' : 's');
-      }
+    // counter (front at z=0..8), with darker underside band
+    m.box(-22, 0, -4, 28, 2, 16, 'W');
+    m.box(-22, 2, -4, 28, 14, 16, 'w');
+    m.box(-22, 16, -4, 28, 2, 16, 'W');
+    // Eoiee behind counter: body
+    m.box(-14, 18, -2, 12, 6, 8, 'm');
+    m.box(-14, 18, -2, 12, 1, 8, 'u');
+    m.box(-12, 18, 6, 8, 5, 1, 'c');
+    // head
+    m.box(-15, 24, -2, 14, 10, 10, 'm');
+    m.box(-15, 33, -2, 14, 1, 10, 'c');
+    // eyes and smile
+    m.box(-13, 29, 8, 2, 2, 1, 'e');
+    m.box(-5, 29, 8, 2, 2, 1, 'e');
+    m.box(-11, 26, 8, 6, 1, 1, 'u');
+    m.set(-12, 27, 8, 'u'); m.set(-4, 27, 8, 'u');
+    // gills: three stepped, each side
+    for (let i = 0; i < 3; i++) {
+      const y = 27 + i * 3;
+      m.box(-18 - i, y, 2, 3, 1, 2, 'p');
+      m.box(-1 + 0, y, 2, 3 + i, 1, 2, 'p');
     }
-    m.set(-12, 12, 10, 'd'); m.set(5, 12, 10, 'd');
-    m.set(-12, 25, 10, 'd'); m.set(5, 25, 10, 'd');
-    // stepped glint
-    m.set(-10, 23, 10, 'g'); m.set(-9, 24, 10, 'g'); m.set(-8, 24, 10, 'g');
-    m.set(-10, 21, 10, 'g'); m.set(-9, 22, 10, 'g');
-    m.set(-11, 19, 10, 'g');
-    // side panel with knobs and light
-    m.box(9, 11, 11, 6, 16, 1, 'd');
-    m.box(10, 22, 12, 4, 4, 1, 'k');
-    m.box(10, 16, 12, 4, 4, 1, 'k');
-    m.set(11, 13, 12, 'r'); m.set(12, 13, 12, 'r');
-    // aerial base
-    m.box(-3, 30, -2, 6, 3, 6, 'd');
-    for (let dx = 0; dx < 2; dx++) {
-      for (let z = 1; z < 3; z++) {
-        m.line(-2 + dx, 33, z, -12 + dx, 49, z, 'a');
-        m.line(1 + dx, 33, z, 11 + dx, 47, z, 'a');
-      }
-    }
-    m.sphere(-11, 50, 1.5, 1.5, 'r');
-    m.sphere(12, 48, 1.5, 1.5, 'r');
-    // little cat figure on stand front, sitting
-    m.box(-4, 3, 17, 8, 6, 6, 'o');
-    m.box(-3, 9, 18, 6, 5, 5, 'o');
-    m.set(-3, 14, 19, 'o'); m.set(2, 14, 19, 'o');
-    m.set(-2, 11, 23, 'n'); m.set(1, 11, 23, 'n');
-    m.box(4, 3, 18, 2, 2, 5, 'o');
+    // frills on top, stepped cubes
+    m.box(-12, 34, 0, 8, 2, 4, 'p');
+    m.box(-14, 34, 1, 2, 3, 2, 'p');
+    m.box(-4, 34, 1, 2, 3, 2, 'p');
+    m.box(-16, 33, 1, 2, 2, 2, 'p');
+    m.box(-2, 33, 1, 2, 2, 2, 'p');
+    m.box(-10, 36, 1, 4, 1, 2, 'p');
+    // arm + phone
+    m.box(-9, 19, 7, 3, 3, 3, 'm');
+    m.box(-8, 22, 8, 3, 5, 1, 'e');
+    m.box(-7, 23, 9, 1, 3, 1, 't');
+    // claw machine
+    m.box(10, 0, -4, 16, 2, 14, 'W');
+    m.box(10, 2, -4, 16, 10, 14, 'r');
+    m.box(12, 12, -2, 12, 14, 10, 'g', true);
+    m.box(10, 26, -4, 16, 2, 14, 'r');
+    // prize pile and the orange cube on top
+    m.box(13, 12, -1, 10, 3, 8, 'c');
+    m.box(14, 15, 0, 4, 2, 4, 'p');
+    m.box(19, 15, 1, 3, 2, 3, 'm');
+    m.box(16, 17, 1, 3, 3, 3, 'o');
+    // claw
+    m.box(17, 24, 3, 1, 2, 1, 's');
+    m.box(16, 22, 3, 3, 2, 1, 's');
+    // knob
+    m.box(14, 6, 10, 2, 2, 1, 'c');
   }
 });
 </script>
